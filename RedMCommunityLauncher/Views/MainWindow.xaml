@@ -1,0 +1,326 @@
+<Window
+    x:Class="RedMCommunityLauncher.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid x:Name="RootGrid" Background="{ThemeResource WindowBackgroundBrush}">
+        <Grid>
+            <Ellipse
+                Width="420"
+                Height="420"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="-120,-120,0,0"
+                Fill="{ThemeResource WindowAccentGlowBrush}"
+                Opacity="0.85" />
+            <Ellipse
+                Width="360"
+                Height="360"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="0,0,-120,-100"
+                Fill="#223DBB7A" />
+        </Grid>
+
+        <Grid Margin="26,20,26,26">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Grid
+                x:Name="DragRegion"
+                Grid.Row="0"
+                HorizontalAlignment="Stretch">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="14">
+                    <Border
+                        Width="50"
+                        Height="50"
+                        CornerRadius="25"
+                        Background="#00000000"
+                        BorderBrush="#33FFFFFF"
+                        BorderThickness="1"
+                        Padding="2">
+                        <Image
+                            Source="ms-appx:///Assets/logo.png"
+                            Stretch="Uniform" />
+                    </Border>
+
+                    <StackPanel>
+                        <TextBlock
+                            Text="{Binding CommunityName}"
+                            FontFamily="Segoe UI Variable Display"
+                            FontSize="17"
+                            FontWeight="SemiBold"
+                            Foreground="{ThemeResource TextPrimaryBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnSpacing="24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.1*" />
+                    <ColumnDefinition Width="1.3*" />
+                </Grid.ColumnDefinitions>
+
+                <Border
+                    Grid.Column="0"
+                    CornerRadius="30"
+                    Padding="34"
+                    BorderBrush="{ThemeResource SurfaceBorderBrush}"
+                    BorderThickness="1"
+                    Background="{ThemeResource HeroPanelBrush}">
+                    <Grid RowSpacing="26">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Spacing="18">
+                            <TextBlock
+                                Text="REDENCION"
+                                Style="{ThemeResource SectionCaptionStyle}" />
+                            <TextBlock
+                                MaxWidth="620"
+                                Text="{Binding WelcomeHeadline}"
+                                FontFamily="Segoe UI Variable Display"
+                                FontSize="38"
+                                FontWeight="SemiBold"
+                                Foreground="{ThemeResource TextPrimaryBrush}"
+                                TextWrapping="WrapWholeWords" />
+                            <TextBlock
+                                MaxWidth="620"
+                                Text="{Binding WelcomeSubheadline}"
+                                FontSize="16"
+                                Foreground="{ThemeResource TextSecondaryBrush}"
+                                TextWrapping="WrapWholeWords" />
+                        </StackPanel>
+
+                        <Grid Grid.Row="1" ColumnSpacing="18" Margin="0,8,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border
+                                Grid.Column="0"
+                                Style="{ThemeResource CardBorderStyle}"
+                                Background="#CC161B25">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="Estado de RedM" Style="{ThemeResource SectionCaptionStyle}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <Border
+                                            Width="38"
+                                            Height="38"
+                                            CornerRadius="19"
+                                            Background="{Binding RedmStatusBrush}">
+                                            <FontIcon
+                                                Glyph="{Binding RedmStatusGlyph}"
+                                                FontSize="16"
+                                                Foreground="{ThemeResource TextPrimaryBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel>
+                                            <TextBlock
+                                                Text="{Binding RedmStatusTitle}"
+                                                FontSize="20"
+                                                FontWeight="SemiBold"
+                                                Foreground="{ThemeResource TextPrimaryBrush}" />
+                                            <TextBlock
+                                                MaxWidth="250"
+                                                Text="{Binding RedmStatusDetail}"
+                                                FontSize="13"
+                                                Foreground="{ThemeResource TextSecondaryBrush}"
+                                                TextWrapping="WrapWholeWords" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border
+                                Grid.Column="1"
+                                Style="{ThemeResource CardBorderStyle}"
+                                Background="#CC151A24">
+                                <StackPanel Spacing="10">
+                                    <TextBlock Text="Estado del servidor" Style="{ThemeResource SectionCaptionStyle}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="12">
+                                        <Border
+                                            Width="38"
+                                            Height="38"
+                                            CornerRadius="19"
+                                            Background="{Binding ServerStatusBrush}">
+                                            <FontIcon
+                                                Glyph="{Binding ServerStatusGlyph}"
+                                                FontSize="16"
+                                                Foreground="{ThemeResource TextPrimaryBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel>
+                                            <TextBlock
+                                                Text="{Binding ServerStatusTitle}"
+                                                FontSize="20"
+                                                FontWeight="SemiBold"
+                                                Foreground="{ThemeResource TextPrimaryBrush}" />
+                                            <TextBlock
+                                                MaxWidth="250"
+                                                Text="{Binding ServerStatusDetail}"
+                                                FontSize="13"
+                                                Foreground="{ThemeResource TextSecondaryBrush}"
+                                                TextWrapping="WrapWholeWords" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <Border
+                            Grid.Row="2"
+                            Margin="0,8,0,0"
+                            Style="{ThemeResource CardBorderStyle}"
+                            Background="#9911161F"
+                            MinHeight="190">
+                            <Grid RowSpacing="18">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <TextBlock
+                                    Text="Preparado para la comunidad"
+                                    Style="{ThemeResource SectionCaptionStyle}" />
+
+                                <StackPanel Grid.Row="1" Spacing="8">
+                                    <TextBlock
+                                        Text="Ruta actual de RedM"
+                                        Style="{ThemeResource SectionCaptionStyle}" />
+                                    <TextBlock
+                                        Text="{Binding RedmPathDisplay}"
+                                        Style="{ThemeResource ValueTextStyle}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Spacing="8">
+                                    <TextBlock
+                                        Text="Acceso del servidor"
+                                        Style="{ThemeResource SectionCaptionStyle}" />
+                                    <TextBlock
+                                        Text="{Binding Endpoint}"
+                                        FontFamily="Cascadia Code"
+                                        FontSize="18"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource AccentBrush}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <StackPanel
+                            Grid.Row="3"
+                            Orientation="Horizontal"
+                            Spacing="14">
+                            <Button
+                                Content="Jugar"
+                                Style="{ThemeResource PrimaryActionButtonStyle}"
+                                Command="{Binding PlayCommand}" />
+                            <Button
+                                Content="Comprobar servidor"
+                                Style="{ThemeResource SecondaryActionButtonStyle}"
+                                Command="{Binding CheckServerCommand}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Column="1" Spacing="22">
+                    <Border Style="{ThemeResource CardBorderStyle}">
+                        <StackPanel Spacing="14">
+                            <TextBlock
+                                Text="Resumen rapido"
+                                Style="{ThemeResource SectionCaptionStyle}" />
+
+                            <Border
+                                CornerRadius="16"
+                                Padding="14"
+                                Background="#66121720"
+                                BorderBrush="{ThemeResource SurfaceBorderBrush}"
+                                BorderThickness="1">
+                                <StackPanel Spacing="6">
+                                    <TextBlock
+                                        Text="Cliente"
+                                        Style="{ThemeResource SectionCaptionStyle}" />
+                                    <TextBlock
+                                        Text="{Binding RedmStatusTitle}"
+                                        FontSize="18"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border
+                                CornerRadius="16"
+                                Padding="14"
+                                Background="#66121720"
+                                BorderBrush="{ThemeResource SurfaceBorderBrush}"
+                                BorderThickness="1">
+                                <StackPanel Spacing="6">
+                                    <TextBlock
+                                        Text="Servidor"
+                                        Style="{ThemeResource SectionCaptionStyle}" />
+                                    <TextBlock
+                                        Text="{Binding ServerStatusTitle}"
+                                        FontSize="18"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource TextPrimaryBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{ThemeResource CardBorderStyle}" Background="{ThemeResource CardBackgroundMutedBrush}">
+                        <StackPanel Spacing="18">
+                            <TextBlock
+                                Text="Acciones"
+                                Style="{ThemeResource SectionCaptionStyle}" />
+                            <Button
+                                Content="Ajustes"
+                                Style="{ThemeResource SecondaryActionButtonStyle}"
+                                Command="{Binding OpenSettingsCommand}" />
+                            <Button
+                                Content="Salir"
+                                Style="{ThemeResource GhostActionButtonStyle}"
+                                Command="{Binding ExitCommand}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{ThemeResource CardBorderStyle}">
+                        <StackPanel Spacing="12">
+                            <TextBlock
+                                Text="Notas del launcher"
+                                Style="{ThemeResource SectionCaptionStyle}" />
+                            <TextBlock
+                                Text="Autor: Zowix"
+                                FontSize="13"
+                                Foreground="{ThemeResource TextSecondaryBrush}"
+                                TextWrapping="WrapWholeWords" />
+                            <TextBlock
+                                Text="Discord: zowix_96"
+                                FontSize="13"
+                                Foreground="{ThemeResource TextSecondaryBrush}"
+                                TextWrapping="WrapWholeWords" />
+                            <TextBlock
+                                Text="Con mucho carino para la comunidad de Redencion."
+                                FontSize="13"
+                                Foreground="{ThemeResource TextSecondaryBrush}"
+                                TextWrapping="WrapWholeWords" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Grid>
+</Grid>
+</Window>
